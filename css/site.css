@@ -310,3 +310,42 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 .s-txt blockquote{margin-top:24px}
 @media (max-width:900px){.pares{grid-template-columns:1fr;max-width:520px}}
 @media (max-width:640px){.curas{grid-template-columns:1fr 1fr}.curas figure:last-child{grid-column:1/-1;max-width:calc(50% - 6px);justify-self:center}.fatos{grid-template-columns:1fr 1fr}}
+
+/* ---------- hero: galeria no chão (modelo Veríssimo) ---------- */
+.gal{position:relative;overflow:hidden;height:100vh;height:100svh;min-height:600px;isolation:isolate;background:var(--bg)}
+.gal-cena{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.gal.pronto .gal-cena{opacity:1}
+.gal-cena>img,.gal-cena>video,.gal-cena>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.g-poster,.g-video,.g-gl{opacity:0;transition:opacity .9s var(--ease)}
+.g-poster,.g-video{object-fit:cover}
+.gal-cena.gl .g-gl,.gal-cena.vd .g-video,.gal-cena.est .g-poster{opacity:1}
+.gal-txt{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(24px,4.4svh,50px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.g-chapeu{margin:0;font:500 14px/1.3 var(--cond);letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;color:var(--verm2)}
+.g-nome{margin:10px 0 0;font:400 min(7.4vw,12svh,112px)/1 var(--serif);color:var(--osso);white-space:nowrap;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.g-sub{margin:clamp(8px,1.4svh,14px) 0 0;font:400 clamp(17px,1.4vw,20px)/1.35 var(--sans);color:var(--texto2);text-shadow:0 1px 18px rgba(0,0,0,.8);text-wrap:balance}
+.gal .bts{display:grid;grid-template-columns:1fr 1fr;gap:14px;justify-content:center;margin-top:clamp(16px,2.6svh,26px)}
+.gal .bts .bt{min-width:210px}
+.gal-txt>*{opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.gal.pronto .gal-txt>*{opacity:1;transform:none}
+.gal.pronto .g-chapeu{transition-delay:.4s}.gal.pronto .g-nome{transition-delay:.5s}.gal.pronto .g-sub{transition-delay:.7s}.gal.pronto .bts{transition-delay:.85s}
+.marca img{aspect-ratio:1}
+@media (max-width:860px) and (min-height:521px){
+  .gal{height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 0 30px}
+  .gal-cena{position:relative;inset:auto;width:100%;max-width:560px;aspect-ratio:4/5}
+  .gal-txt{position:relative;left:auto;right:auto;bottom:auto;width:100%;padding:0 16px;margin-top:10px}
+  .g-chapeu{font-size:12px;letter-spacing:.18em;padding-left:.18em}
+  .g-nome{font-size:min(11.5vw,60px)}
+  .g-sub{font-size:16px}
+  .gal .bts{width:100%;max-width:420px;gap:8px;margin-top:18px}
+  .gal .bts .bt{min-width:0;padding:0 10px;font-size:14px;white-space:nowrap}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .gal{min-height:0}
+  .gal-txt{bottom:12px}
+  .g-chapeu{display:none}
+  .g-nome{font-size:44px}
+  .g-sub{margin-top:6px;font-size:16px}
+  .gal .bts{margin-top:10px}
+  .gal .bts .bt{min-width:170px;min-height:42px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.gal-txt>*,.gal-cena{opacity:1;transform:none}}

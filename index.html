@@ -16,13 +16,14 @@
 <link rel="apple-touch-icon" href="img/apple-touch.png">
 <link rel="preload" href="fonts/young.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/h/arcanjo.webp" as="image">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="preload" href="img/galeria/arcanjo.webp" as="image">
+<link rel="preload" href="img/galeria/poster.jpg?v=2" as="image">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <header class="topo" id="topo">
   <nav class="menu menu-e" aria-label="Seções"><a href="#trabalhos">Trabalhos</a><a href="#cicatrizadas">Cicatrizadas</a><a href="#reformas">Reformas</a></nav>
-  <a class="marca" href="#inicio" aria-label="Eduardo Almeida, início"><img src="img/marca.png" alt="E, marca de Eduardo Almeida"></a>
+  <a class="marca" href="#inicio" aria-label="Eduardo Almeida, início"><img src="img/marca.svg" width="236" height="236" alt="E, marca de Eduardo Almeida"></a>
   <nav class="menu menu-d" aria-label="Mais"><a href="#sobre">Sobre</a><a href="#onde">Onde</a><a class="mc" href="#marcar">Orçamento</a></nav>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
 </header>
@@ -32,33 +33,16 @@
 </div>
 
 <main>
-<section class="hero" id="inicio">
-  <h1 class="sr">Eduardo Almeida, tatuador de realismo black &amp; grey e fine line em Águas Claras, DF</h1>
-  <div class="palco">
-    <div class="lado lado-e">
-      <p class="nome" aria-hidden="true">Eduardo</p>
-      <dl class="ficha" id="fichaRef">
-        <dt>Peça</dt>
-        <dd class="f-t">Arcanjo</dd>
-        <dd class="f-s">Antebraço</dd>
-      </dl>
-    </div>
-    <figure class="quadro" aria-label="Tatuagens de Eduardo Almeida">
-      <div class="q-janela" id="qJanela">
-        <img src="img/h/arcanjo.webp" alt="Arcanjo com espada tatuado no antebraço, realismo black &amp; grey" width="1200" height="1500" fetchpriority="high">
-      </div>
-    </figure>
-    <div class="lado lado-d">
-      <p class="nome" aria-hidden="true">Almeida</p>
-      <dl class="ficha" id="fichaPele">
-        <dt>Detalhe</dt>
-        <dd class="f-t">Realismo</dd>
-        <dd class="f-s">Desenho exclusivo</dd>
-      </dl>
-    </div>
+<section class="gal" id="inicio" aria-label="Eduardo Almeida, tatuador">
+  <div class="gal-cena" role="img" aria-label="Tatuagens de Eduardo Almeida em quadros pretos de filete prata sobre um chão escuro com o E da marca dele; em cada quadro uma peça dá lugar à seguinte, coberta em tinta">
+    <img class="g-poster" src="img/galeria/poster.jpg?v=2" alt="" width="1080" height="1350">
+    <video class="g-video" muted playsinline preload="none" aria-hidden="true"></video>
+    <canvas class="g-gl" aria-hidden="true"></canvas>
   </div>
-  <div class="hero-base">
-    <p class="frase">Realismo · Black & grey · Fine line</p>
+  <div class="gal-txt">
+    <p class="g-chapeu">Realismo · Black &amp; grey · Fine line</p>
+    <h1 class="g-nome">Eduardo Almeida</h1>
+    <p class="g-sub">Tatuagens criadas para a sua anatomia, em Águas Claras, DF.</p>
     <div class="bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
   </div>
 </section>
@@ -181,7 +165,8 @@
   <button class="lb-n lb-s" id="lbS" aria-label="Próxima">›</button>
 </div>
 
-<script src="js/obras.js?v=1"></script>
-<script src="js/main.js?v=1"></script>
+<script src="js/obras.js?v=2"></script>
+<script src="js/galeria.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
